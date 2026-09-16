@@ -6,6 +6,7 @@
 
 cc_library {
     name: "libudfpshandler",
+    defaults: ["xiaomi_hardware_biometrics_config_default"],
     vendor: true,
     srcs: ["UdfpsHandler.cpp"],
     shared_libs: [
