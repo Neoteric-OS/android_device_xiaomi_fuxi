@@ -55,9 +55,12 @@ fi
 
 function blob_fixup() {
     case "${1}" in
-        odm/bin/hw/vendor.nxp.hardware.nfc@2.0-service)
+        odm/bin/hw/vendor.nxp.hardware.nfc@2.0-service | vendor/bin/qguard)
             "${PATCHELF}" --add-needed "libbase_shim.so" "$2"
 	    ;;
+        odm/etc/audio/sku_kalama/resourcemanager_kalama_mtp.xml)
+            sed -i 's/<param concurrent_capture="false" \/>/<param concurrent_capture="true" \/>/' "${2}"
+            ;;
         odm/etc/camera/enhance_motiontuning.xml | odm/etc/camera/night_motiontuning.xml | odm/etc/camera/motiontuning.xml)
             sed -i 's/<?xml=/<?xml /g' "${2}"
             ;;
