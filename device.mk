@@ -355,6 +355,10 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     XiaomiParts
 
+# SoundTrigger ACD test client
+PRODUCT_PACKAGES_DEBUG += \
+    SoundTriggerTestApp
+
 # RenderScript
 PRODUCT_PACKAGES += \
     android.hardware.renderscript@1.0-impl
